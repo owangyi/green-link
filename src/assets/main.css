@@ -6,4 +6,163 @@
   html {
     scroll-behavior: smooth;
   }
+
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-primary-soft text-ink;
+  }
+}
+
+@layer components {
+  /* Layout shell with subtle “生机科技”光晕 */
+  .page-shell {
+    @apply min-h-screen bg-shell-gradient text-ink;
+  }
+
+  .section-shell {
+    @apply relative overflow-hidden;
+  }
+
+  .section-shell::before {
+    content: '';
+    @apply pointer-events-none absolute -left-32 top-10 h-64 w-64 rounded-full bg-orb-green opacity-60 blur-3xl;
+    animation: orbSlow 18s ease-in-out infinite;
+  }
+
+  .section-shell::after {
+    content: '';
+    @apply pointer-events-none absolute -right-24 bottom-0 h-56 w-56 rounded-full bg-orb-green opacity-40 blur-3xl;
+    animation: floatSlow 14s ease-in-out infinite;
+  }
+
+  /* Primary / secondary buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold
+      bg-primary text-ink shadow-glow
+      transition-all duration-300
+      hover:bg-primary-strong hover:text-white hover:shadow-glow-lg hover:-translate-y-0.5
+      active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold
+      border-2 border-primary text-primary bg-transparent
+      transition-all duration-300
+      hover:bg-primary/10 hover:text-primary-dark hover:-translate-y-0.5
+      active:translate-y-0;
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium
+      bg-earth-100 text-ink-subtle;
+  }
+
+  .card-soft {
+    @apply rounded-2xl border border-earth-200/80 bg-earth-50/80 backdrop-blur-sm shadow-soft
+      transition-all duration-500
+      hover:-translate-y-1 hover:shadow-glow hover:shadow-primary/40;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-glow;
+  }
+
+  /* Header & navigation tokens */
+  .earth-header {
+    @apply bg-white/90 backdrop-blur-xl;
+  }
+
+  .dark .earth-header {
+    @apply bg-earth-800/90;
+  }
+
+  .nav-link {
+    @apply text-ink font-medium transition-colors duration-200;
+  }
+
+  .nav-link:hover {
+    @apply text-primary-dark;
+  }
+
+  .dark .nav-link {
+    @apply text-earth-50;
+  }
+
+  .dark .nav-link:hover {
+    @apply text-primary;
+  }
+
+  .nav-link-mobile {
+    @apply text-ink font-medium transition-colors duration-200;
+  }
+
+  .nav-link-mobile:hover {
+    @apply text-primary-dark;
+  }
+
+  .dark .nav-link-mobile {
+    @apply text-earth-50;
+  }
+
+  .dark .nav-link-mobile:hover {
+    @apply text-primary;
+  }
+
+  .login-link {
+    @apply text-ink font-medium transition-colors duration-200;
+  }
+
+  .login-link:hover {
+    @apply text-primary-dark;
+  }
+
+  .dark .login-link {
+    @apply text-earth-50;
+  }
+
+  .dark .login-link:hover {
+    @apply text-primary;
+  }
+
+  .login-link-mobile {
+    @apply text-ink font-medium;
+  }
+
+  .flyout-panel {
+    @apply bg-white/95 backdrop-blur-xl;
+  }
+
+  .dark .flyout-panel {
+    @apply bg-earth-800;
+  }
+
+  .locale-item {
+    @apply text-ink text-sm;
+  }
+
+  .locale-item-active {
+    @apply text-primary-dark font-semibold;
+  }
+
+  .dark .locale-item {
+    @apply text-earth-50;
+  }
+
+  .dark .locale-item-active {
+    @apply text-primary;
+  }
+
+  /* Mobile slide-down panel for header */
+  .slide-enter-active,
+  .slide-leave-active {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .slide-enter-from,
+  .slide-leave-to {
+    @apply opacity-0 -translate-y-2;
+  }
 }

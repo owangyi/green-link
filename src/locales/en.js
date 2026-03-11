@@ -3,19 +3,30 @@ export default {
     message: 'Integrate GreenLink—99.99% delivery rate, global SMS reach.',
     button: 'Get Started'
   },
+  help: {
+    placeholder: 'Help content coming soon. You can add FAQs, guides, and more here.'
+  },
   nav: {
+    home: 'Home',
     menu: 'Menu',
     products: 'Products',
+    features: 'Features',
+    flyout: {
+      getStarted: 'Get Started',
+      contact: 'Contact Us'
+    },
     api: 'API Docs',
     apiDocs: 'API Docs',
+    help: 'Help Center',
     login: 'Login',
     about: 'About Us',
     resources: 'Resources',
     language: 'Language'
   },
   hero: {
-    title1: 'Global Reach with',
-    title2: 'Reliable SMS Messaging',
+    titlePrefix: 'Global Reach with',
+    brand: 'GreenLink',
+    titleSuffix: 'Reliable SMS Messaging',
     title: 'Global Reach with',
     titleHighlight: 'Reliable SMS Messaging',
     stats: '{suppliers}+ Suppliers Trusted | {years}+ Years Exp | {rate}% Delivered',
@@ -85,6 +96,24 @@ export default {
         f3: 'Multi-channel delivery'
       }
     }
+  },
+  features: {
+    title: 'Why Choose GreenLink',
+    subtitle: 'Key capabilities that make your messaging reliable, secure, and scalable.',
+    items: {
+      reliable: {
+        title: 'Reliable Delivery',
+        desc: '99.99% delivery rate with intelligent routing and global carrier coverage.',
+      },
+      secure: {
+        title: 'Enterprise-Grade Security',
+        desc: 'Data encryption, access control, and secure infrastructure to protect every message.',
+      },
+      support: {
+        title: 'Professional 24/7 Support',
+        desc: 'A dedicated operations team monitors quality and helps you solve issues in real time.',
+      },
+    },
   },
   partners: {
     title: 'Partners',

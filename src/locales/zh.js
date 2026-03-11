@@ -3,19 +3,30 @@ export default {
     message: '接入 GreenLink，99.99% 送达率，全球短信触达。',
     button: '免费试用'
   },
+  help: {
+    placeholder: '帮助内容即将上线，可在此添加常见问题、使用指南等。'
+  },
   nav: {
+    home: '首页',
     menu: '菜单',
     products: '产品',
+    features: '能力优势',
+    flyout: {
+      getStarted: '免费试用',
+      contact: '联系我们'
+    },
     api: 'API 文档',
     apiDocs: 'API 文档',
+    help: '帮助中心',
     login: '登录',
     about: '关于我们',
     resources: '资源',
     language: '语言'
   },
   hero: {
-    title1: '全球触达，',
-    title2: '可靠短信服务',
+    titlePrefix: '全球触达，',
+    brand: 'GreenLink',
+    titleSuffix: '可靠短信服务',
     title: '全球触达，',
     titleHighlight: '可靠短信服务',
     stats: '{suppliers}+ 供应商信赖 | {years}+ 年经验 | {rate}% 送达率',
@@ -85,6 +96,24 @@ export default {
         f3: '多通道保障'
       }
     }
+  },
+  features: {
+    title: '为什么选择 GreenLink',
+    subtitle: '支撑您全球短信业务的核心能力，可靠、安全、可扩展。',
+    items: {
+      reliable: {
+        title: '高可靠送达',
+        desc: '99.99% 送达率，智能路由，多通道冗余，保障关键短信稳定触达。',
+      },
+      secure: {
+        title: '企业级安全',
+        desc: '数据加密、访问控制与安全基础设施，全链路守护用户与业务安全。',
+      },
+      support: {
+        title: '专业运营支持',
+        desc: '7×24 专业团队监控质量，快速响应告警与问题，助力业务稳步增长。',
+      },
+    },
   },
   partners: {
     title: '合作伙伴',

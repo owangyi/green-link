@@ -6,33 +6,59 @@
   >
     <!-- Background image -->
     <div
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-      style="background-image: url('/images/hero-bg.png');"
+      class="absolute inset-0 bg-gradient-to-br from-emerald-400 via-emerald-300 to-teal-400"
     />
     <!-- Overlay for text readability -->
-    <div class="absolute inset-0 bg-black/50" />
+    <div class="absolute inset-0 bg-black/40" />
 
     <div class="container mx-auto px-6 lg:px-12 relative z-10 text-center">
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-        {{ $t('hero.title1') }}
-        <span class="text-accent">{{ $t('hero.title2') }}</span>
+      <h1
+        class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-slate-50"
+      >
+        {{ $t('hero.titlePrefix') }}
+        <span
+          class="bg-gradient-to-r from-emerald-400 via-lime-300 to-emerald-300 bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(0,255,157,0.6)] font-extrabold"
+        >
+          {{ $t('hero.brand') }}
+        </span>
+        {{ $t('hero.titleSuffix') }}
       </h1>
-      <p class="text-lg md:text-xl mb-10 max-w-2xl mx-auto text-white/90">
+      <p
+        class="text-lg md:text-xl mb-10 max-w-2xl mx-auto text-primary-soft"
+      >
         {{ $t('hero.description') }}
       </p>
 
-      <div class="flex flex-wrap gap-10 mb-12 justify-center">
+      <div class="flex flex-wrap gap-10 mb-12 justify-center text-slate-100">
         <div>
-          <div class="text-3xl md:text-4xl font-bold text-accent hero-stat">{{ animatedSuppliers }}+</div>
-          <div class="text-sm mt-1 text-white/70">{{ $t('hero.suppliers') }}</div>
+          <div class="text-3xl md:text-4xl font-bold text-primary">
+            {{ animatedSuppliers }}+
+          </div>
+          <div
+            class="text-sm mt-1 text-primary-soft"
+          >
+            {{ $t('hero.suppliers') }}
+          </div>
         </div>
         <div>
-          <div class="text-3xl md:text-4xl font-bold text-accent hero-stat">{{ animatedYears }}+</div>
-          <div class="text-sm mt-1 text-white/70">{{ $t('hero.years') }}</div>
+          <div class="text-3xl md:text-4xl font-bold text-primary">
+            {{ animatedYears }}+
+          </div>
+          <div
+            class="text-sm mt-1 text-primary-soft"
+          >
+            {{ $t('hero.years') }}
+          </div>
         </div>
         <div>
-          <div class="text-3xl md:text-4xl font-bold text-accent hero-stat">{{ animatedRate }}%</div>
-          <div class="text-sm mt-1 text-white/70">{{ $t('hero.deliveryRate') }}</div>
+          <div class="text-3xl md:text-4xl font-bold text-primary">
+            {{ animatedRate }}%
+          </div>
+          <div
+            class="text-sm mt-1 text-primary-soft"
+          >
+            {{ $t('hero.deliveryRate') }}
+          </div>
         </div>
       </div>
 
@@ -41,7 +67,7 @@
           :href="loginUrl"
           target="_blank"
           rel="noopener"
-          class="cta-primary inline-flex items-center gap-2 px-8 py-4 font-semibold rounded-lg transition-all duration-300"
+          class="btn-primary"
         >
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" /></svg>
           {{ $t('hero.cta') }}
@@ -50,7 +76,7 @@
           :href="apiDocsUrl"
           target="_blank"
           rel="noopener"
-          class="cta-secondary inline-flex items-center gap-2 px-8 py-4 border-2 font-semibold rounded-lg transition-all duration-300"
+          class="btn-secondary"
         >
           {{ $t('nav.apiDocs') }}
         </a>
@@ -104,12 +130,3 @@ export default {
   },
 }
 </script>
-
-<style scoped>
-.hero-stat { color: #00FF9D; }
-.cta-primary { background-color: #00FF9D; color: #1f2937; }
-.cta-primary:hover { background-color: #059669; color: white; box-shadow: 0 4px 14px rgba(0, 255, 157, 0.4); }
-.cta-secondary { border-color: #00FF9D; color: #00FF9D; background: transparent; }
-.cta-secondary:hover { border-color: #00FF9D; background-color: rgba(0, 255, 157, 0.15); color: white; }
-.text-accent { color: #00FF9D; }
-</style>

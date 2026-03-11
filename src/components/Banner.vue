@@ -10,7 +10,7 @@
       :href="loginUrl"
       target="_blank"
       rel="noopener"
-      class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium bg-accent text-earth-800 hover:bg-primary-dark hover:text-white transition-colors"
+      class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium bg-primary text-ink hover:bg-primary-dark hover:text-white transition-colors"
     >
       {{ $t('banner.button') }}
     </a>
@@ -39,7 +39,3 @@ export default {
   },
 }
 </script>
-
-<style scoped>
-.bg-accent { background-color: #00FF9D; }
-</style>
