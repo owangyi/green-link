@@ -1,87 +1,65 @@
 <template>
-  <section id="products" class="py-24 lg:py-32 relative overflow-hidden bg-white">
-    <div
-      ref="lineRef"
-      class="absolute top-0 left-0 h-0.5 origin-left transition-all duration-700 ease-out bg-gradient-to-r from-primary via-primary-soft to-transparent"
-      :style="{ width: isInView ? '100%' : '0' }"
-    />
-    <div ref="sectionRef" class="container mx-auto px-6 lg:px-12">
-      <div class="text-center mb-20">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-earth-800">{{ $t('products.title') }}</h2>
-        <p class="text-lg max-w-2xl mx-auto text-earth-600">{{ $t('products.subtitle') }}</p>
+  <section id="products" class="bg-white">
+    <div class="mx-auto px-6 lg:px-12 pt-24 lg:pt-32" style="max-width: 1600px">
+      <!-- Header -->
+      <div class="text-center mb-28">
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-5">
+          Discover What We <span class="text-emerald-500">Offer</span>
+        </h2>
+        <p class="text-lg text-gray-400 max-w-xl mx-auto leading-relaxed">
+          From mission-critical OTPs to enterprise voice — CPASS delivers the infrastructure global businesses trust.
+        </p>
       </div>
 
-      <div class="relative max-w-5xl mx-auto">
-        <transition name="product-switch" mode="out-in">
+      <!-- Sticky stacking cards -->
+      <div class="relative mx-auto pb-24" style="max-width: 1200px">
+        <div
+          v-for="(card, index) in cards"
+          :key="card.id"
+          class="card-wrapper"
+          :style="{
+            position: 'sticky',
+            top: `${96 + index * 20}px`,
+            zIndex: index + 10,
+            marginBottom: index < cards.length - 1 ? '240px' : '0',
+          }"
+        >
+          <!-- Bounce entrance animation wrapper -->
           <div
-            v-if="products[activeIndex]"
-            :key="products[activeIndex].id"
-            class="group relative rounded-[32px] px-8 py-10 md:px-12 md:py-14 border border-earth-200/70 shadow-soft backdrop-blur-sm
-                   bg-amber-50 md:bg-opacity-100 bg-opacity-100
-                   transition-all duration-700 ease-out product-card"
-            :class="cardBgClass"
-            :style="{
-              opacity: isInView ? 1 : 0,
-              transform: isInView
-                ? 'translateY(0)'
-                : 'translateY(40px)'
-            }"
+            class="card-bounce"
+            :class="{ 'is-visible': visibleCards.includes(index) }"
           >
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-              <div class="max-w-xl">
-                <p class="text-xs md:text-sm font-semibold tracking-[0.22em] uppercase text-primary-dark mb-3 md:mb-4">
-                  {{ products[activeIndex].badge || $t('products.title') }}
-                </p>
-                <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 text-earth-900">
-                  {{ products[activeIndex].title }}
-                </h3>
-                <p class="text-earth-700 mb-5 md:mb-6">
-                  {{ products[activeIndex].desc }}
-                </p>
-                <ul class="space-y-3 text-sm md:text-base">
-                  <li
-                    v-for="f in products[activeIndex].features"
-                    :key="f"
-                    class="flex items-center gap-3 text-earth-700"
-                  >
-                    <span class="w-1.5 h-1.5 rounded-full bg-earth-500" />
-                    {{ f }}
-                  </li>
-                </ul>
-              </div>
-
-              <!-- 右侧小插画：保留 icon + 简单卡片感 -->
-              <div class="flex-1 flex items-center justify-center">
-                <div
-                  class="relative w-28 h-32 md:w-32 md:h-36 rounded-3xl bg-gradient-to-br from-primary-soft to-emerald-300 shadow-lg flex items-center justify-center"
-                >
-                  <div
-                    class="absolute -top-4 -right-4 w-16 h-10 rounded-2xl bg-white/40 blur-xl"
+            <!-- Scale / fade when being covered by next card -->
+            <div
+              class="card-surface rounded-3xl overflow-hidden shadow-xl"
+              :style="{
+                backgroundColor: card.bgColor,
+                transform: `scale(${1 - coverFactors[index] * 0.04})`,
+                opacity: 1 - coverFactors[index] * 0.75,
+              }"
+            >
+              <div class="flex flex-col md:flex-row min-h-[460px]">
+                <!-- Left: text content -->
+                <div class="flex-1 flex flex-col justify-center p-10 md:p-14">
+                  <h3 class="text-2xl md:text-3xl font-bold text-gray-900 leading-tight mb-4">
+                    {{ card.title }}
+                  </h3>
+                  <p class="text-base md:text-lg text-gray-600 leading-relaxed">
+                    {{ card.desc }}
+                  </p>
+                </div>
+                <!-- Right: image -->
+                <div class="flex-1 flex items-center justify-center p-8 md:p-10">
+                  <img
+                    :src="card.image"
+                    :alt="card.title"
+                    class="rounded-2xl w-full max-w-[340px] object-cover shadow-lg"
+                    style="aspect-ratio: 4 / 3"
                   />
-                  <div
-                    class="relative w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white/80 flex items-center justify-center shadow-md"
-                  >
-                    <component
-                      :is="products[activeIndex].icon"
-                      class="w-8 h-8 md:w-9 md:h-9 text-primary"
-                    />
-                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </transition>
-
-        <!-- 切换按钮 -->
-        <div class="flex justify-center gap-3 mt-8">
-          <button
-            v-for="(product, index) in products"
-            :key="product.id"
-            type="button"
-            class="relative h-2.5 rounded-full transition-all duration-300"
-            :class="index === activeIndex ? 'w-8 bg-primary' : 'w-2.5 bg-earth-300 hover:bg-earth-400'"
-            @click="setActive(index)"
-          />
         </div>
       </div>
     </div>
@@ -89,61 +67,149 @@
 </template>
 
 <script>
-import { useIntersectionObserver } from '@vueuse/core'
-import { ref } from 'vue'
-import { Smartphone, FileText, Megaphone, Bell } from 'lucide-vue-next'
-
 export default {
   name: 'ProductsSection',
-  components: { Smartphone, FileText, Megaphone, Bell },
+
   data() {
     return {
-      activeIndex: 0,
+      visibleCards: [],
+      coverFactors: [0, 0, 0],
+      cards: [
+        {
+          id: 1,
+          bgColor: '#f0fdf4',
+          title: 'SMS & OTP Messaging — Global, Instant, Reliable.',
+          desc: 'Deliver one-time passwords and high-volume marketing campaigns to 190+ countries in under two seconds. Intelligent fallback routing and real-time delivery reports keep every message on track.',
+          image: 'https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=800&auto=format&fit=crop&q=80',
+        },
+        {
+          id: 2,
+          bgColor: '#eff6ff',
+          title: 'Voice & SIP Trunking — Crystal-Clear, Enterprise-Grade.',
+          desc: 'Power contact centres and business phone systems with HD-quality Voice APIs and SIP trunking across 32 global PoPs. 10,000+ concurrent channels with 99.99 % uptime, no compromise.',
+          image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&auto=format&fit=crop&q=80',
+        },
+        {
+          id: 3,
+          bgColor: '#faf5ff',
+          title: 'Developer-First APIs & SDKs — Integrate in Minutes.',
+          desc: 'RESTful APIs, idiomatic SDKs for every major language, and an interactive sandbox get you from sign-up to first message in under five minutes. Webhooks, live logs, and a unified dashboard handle the rest.',
+          image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80',
+        },
+      ],
     }
   },
-  setup() {
-    const sectionRef = ref(null)
-    const lineRef = ref(null)
-    const isInView = ref(false)
-    useIntersectionObserver(sectionRef, ([{ isIntersecting }]) => { if (isIntersecting) isInView.value = true }, { threshold: 0.1 })
-    return { sectionRef, lineRef, isInView }
+
+  mounted() {
+    this.$nextTick(() => {
+      this._initObserver()
+      window.addEventListener('scroll', this._onScroll, { passive: true })
+      this._updateCoverFactors()
+    })
   },
-  computed: {
-    products() {
-      const getFeatures = (base) => [`${base}.f1`, `${base}.f2`, `${base}.f3`].map((k) => this.$t(k)).filter(Boolean)
-      return [
-        { id: 1, icon: Smartphone, title: this.$t('products.items.otp.title'), desc: this.$t('products.items.otp.desc'), features: getFeatures('products.items.otp') },
-        { id: 2, icon: FileText, title: this.$t('products.items.transactional.title'), desc: this.$t('products.items.transactional.desc'), features: getFeatures('products.items.transactional') },
-        { id: 3, icon: Megaphone, title: this.$t('products.items.marketing.title'), desc: this.$t('products.items.marketing.desc'), features: getFeatures('products.items.marketing') },
-        { id: 4, icon: Bell, title: this.$t('products.items.voice.title'), desc: this.$t('products.items.voice.desc'), features: getFeatures('products.items.voice') },
-      ]
-    },
-    cardBgClass() {
-      const map = ['bg-amber-50', 'bg-primary-soft', 'bg-emerald-50', 'bg-earth-50']
-      return map[this.activeIndex] || 'bg-amber-50'
-    },
+
+  beforeUnmount() {
+    window.removeEventListener('scroll', this._onScroll)
+    this._observer?.disconnect()
+    if (this._rafId) cancelAnimationFrame(this._rafId)
   },
+
   methods: {
-    setActive(index) {
-      this.activeIndex = index
+    _initObserver() {
+      const targets = this.$el.querySelectorAll('.card-bounce')
+      this._observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+            const idx = [...targets].indexOf(entry.target)
+            if (idx !== -1 && !this.visibleCards.includes(idx)) {
+              this.visibleCards.push(idx)
+              if (this.visibleCards.length === this.cards.length) {
+                this._observer.disconnect()
+              }
+            }
+          })
+        },
+        { threshold: 0.08 },
+      )
+      targets.forEach((el) => this._observer.observe(el))
+    },
+
+    _onScroll() {
+      if (this._rafPending) return
+      this._rafPending = true
+      this._rafId = requestAnimationFrame(() => {
+        this._rafPending = false
+        this._updateCoverFactors()
+      })
+    },
+
+    _updateCoverFactors() {
+      const wrappers = this.$el.querySelectorAll('.card-wrapper')
+      wrappers.forEach((wrapper, index) => {
+        if (index >= this.cards.length - 1) return
+        const cardBounce = wrapper.querySelector('.card-bounce')
+        if (!cardBounce) return
+
+        // Use the bounce wrapper's rect (unaffected by scale transform on card-surface)
+        // to avoid feedback loops in the overlap calculation.
+        const rect = cardBounce.getBoundingClientRect()
+        const stickyTop = 96 + index * 20
+
+        if (rect.top <= stickyTop + 2) {
+          const nextBounce = wrappers[index + 1]?.querySelector('.card-bounce')
+          if (nextBounce) {
+            const nextRect = nextBounce.getBoundingClientRect()
+            const overlap = stickyTop + cardBounce.offsetHeight - nextRect.top
+            const factor = Math.max(0, Math.min(1, overlap / (cardBounce.offsetHeight * 0.65)))
+            this.coverFactors[index] = factor
+            return
+          }
+        }
+        this.coverFactors[index] = 0
+      })
     },
   },
 }
 </script>
 
 <style scoped>
-.product-switch-enter-active,
-.product-switch-leave-active {
-  transition: all 400ms ease;
+/* ── Bounce entrance ──────────────────────────────────────── */
+.card-bounce {
+  opacity: 0;
+  transform: translateY(80px);
+  transition:
+    opacity 0.75s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.product-switch-enter-from {
-  opacity: 0;
-  transform: translateY(24px);
+.card-bounce.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.product-switch-leave-to {
-  opacity: 0;
-  transform: translateY(-24px);
+/* Stagger each card's entrance delay */
+.card-wrapper:nth-child(1) .card-bounce {
+  transition-delay: 0ms;
+}
+.card-wrapper:nth-child(2) .card-bounce {
+  transition-delay: 130ms;
+}
+.card-wrapper:nth-child(3) .card-bounce {
+  transition-delay: 260ms;
+}
+
+/* ── Cover / dim effect ───────────────────────────────────── */
+.card-wrapper {
+  /* Promote each sticky card to its own GPU compositing layer */
+  transform: translateZ(0);
+}
+
+.card-surface {
+  transition:
+    transform 0.14s ease-out,
+    opacity 0.14s ease-out;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 </style>

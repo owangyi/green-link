@@ -1,12 +1,12 @@
 <template>
   <header
-    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 earth-header"
+    class="sticky top-0 z-50 transition-all duration-300 earth-header header-pop"
     :class="scrolled ? 'py-3 shadow-sm' : 'py-5'"
   >
     <div class="container mx-auto px-4 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
       <RouterLink to="/" class="flex items-center gap-3 justify-self-start">
-        <img src="/images/logo.jpg" alt="GreenLink" class="h-12 md:h-14 w-auto object-contain" />
-        <span class="text-2xl font-bold text-ink dark:text-earth-50">GreenLink</span>
+        <img src="/images/logo.jpg" alt="GreenLink" class="h-10 md:h-12 w-auto object-contain" />
+        <span class="text-2xl font-bold text-ink dark:text-earth-50"><span class="brand-gradient-text">GreenLink</span></span>
       </RouterLink>
 
       <!-- Desktop: Direct nav links (centered) -->
@@ -87,22 +87,22 @@
           </Transition>
         </div>
 
-        <!-- Features with flyout -->
+        <!-- Solution with flyout -->
         <div
-          ref="featuresRef"
+          ref="solutionRef"
           class="relative"
-          @mouseenter="featureFlyoutOpen = true"
-          @mouseleave="featureFlyoutOpen = false"
+          @mouseenter="solutionFlyoutOpen = true"
+          @mouseleave="solutionFlyoutOpen = false"
         >
           <button
             type="button"
             class="nav-link flex items-center gap-1 border-0 bg-transparent cursor-pointer p-0"
-            :class="{ 'text-primary-dark': featureFlyoutOpen }"
+            :class="{ 'text-primary-dark': solutionFlyoutOpen }"
           >
-            {{ t('nav.features') }}
+            {{ t('nav.solution') }}
             <ChevronDown
               class="w-4 h-4 transition-transform duration-200"
-              :class="{ 'rotate-180': featureFlyoutOpen }"
+              :class="{ 'rotate-180': solutionFlyoutOpen }"
             />
           </button>
 
@@ -114,13 +114,13 @@
             leave-from-class="opacity-100 translate-y-0"
             leave-to-class="opacity-0 -translate-y-1"
           >
-            <div v-show="featureFlyoutOpen" class="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-[100]">
+            <div v-show="solutionFlyoutOpen" class="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-[100]">
               <div class="flyout-panel w-80 rounded-xl shadow-xl border border-earth-200 overflow-hidden">
                 <div class="p-4 space-y-1">
                   <a
-                    v-for="item in featureItems"
+                    v-for="item in solutionItems"
                     :key="item.id"
-                    href="/#features"
+                    href="/#solution"
                     class="flyout-item flex gap-4 p-3 rounded-lg hover:bg-earth-50 transition-colors"
                   >
                     <div class="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center bg-earth-100 text-earth-500">
@@ -142,19 +142,8 @@
         <RouterLink to="/help" class="nav-link">{{ t('nav.help') }}</RouterLink>
       </nav>
 
-      <!-- Desktop: Right actions (theme + language + login) -->
+      <!-- Desktop: Right actions (language + login) -->
       <div class="hidden md:flex justify-end items-center gap-5">
-        <button
-          type="button"
-          class="nav-link flex items-center gap-2 border-0 bg-transparent cursor-pointer p-0"
-          :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-          @click="toggleTheme"
-        >
-          <Moon v-if="!isDark" class="w-4 h-4" />
-          <Sun v-else class="w-4 h-4" />
-          <span class="hidden lg:inline">{{ isDark ? 'Dark' : 'Light' }}</span>
-        </button>
-
         <div ref="localeMenuRef" class="relative">
           <button
             ref="localeButtonRef"
@@ -226,23 +215,11 @@
       >
         <nav class="container mx-auto px-4 py-4 flex flex-col gap-4">
           <RouterLink to="/" class="nav-link-mobile py-2" @click="mobileMenuOpen = false">{{ t('nav.home') }}</RouterLink>
-          <a href="/#features" class="nav-link-mobile py-2" @click="mobileMenuOpen = false">{{ t('nav.features') }}</a>
+          <a href="/#solution" class="nav-link-mobile py-2" @click="mobileMenuOpen = false">{{ t('nav.solution') }}</a>
           <a href="/#products" class="nav-link-mobile py-2" @click="mobileMenuOpen = false">{{ t('nav.products') }}</a>
           <a :href="apiDocsUrl" target="_blank" rel="noopener noreferrer" class="nav-link-mobile py-2">{{ t('nav.api') }}</a>
           <RouterLink to="/about" class="nav-link-mobile py-2" @click="mobileMenuOpen = false">{{ t('nav.about') }}</RouterLink>
           <RouterLink to="/help" class="nav-link-mobile py-2" @click="mobileMenuOpen = false">{{ t('nav.help') }}</RouterLink>
-          <div class="pt-2 border-t border-earth-200">
-            <div class="text-xs font-semibold text-earth-500 mb-2">Theme</div>
-            <button
-              type="button"
-              class="nav-link-mobile text-left py-2 px-2 rounded-md hover:bg-earth-50 transition-colors flex items-center gap-2"
-              @click="toggleTheme"
-            >
-              <Moon v-if="!isDark" class="w-4 h-4" />
-              <Sun v-else class="w-4 h-4" />
-              <span>{{ isDark ? 'Dark' : 'Light' }}</span>
-            </button>
-          </div>
           <div class="pt-2 border-t border-earth-200">
             <div class="text-xs font-semibold text-earth-500 mb-2">{{ t('nav.language') }}</div>
             <div class="flex flex-col gap-1">
@@ -272,11 +249,11 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScroll, onClickOutside } from '@vueuse/core'
-import { ChevronDown, ArrowRight, Smartphone, FileText, Megaphone, Bell, Play, Phone, Globe, Sun, Moon } from 'lucide-vue-next'
+import { ChevronDown, ArrowRight, Smartphone, FileText, Megaphone, Bell, Play, Phone, Globe } from 'lucide-vue-next'
 
 export default {
   name: 'Header',
-  components: { ChevronDown, ArrowRight, Smartphone, FileText, Megaphone, Bell, Play, Phone, Globe, Sun, Moon },
+  components: { ChevronDown, ArrowRight, Smartphone, FileText, Megaphone, Bell, Play, Phone, Globe },
   setup() {
     const { t, locale } = useI18n()
     const { y } = useScroll(window, { behavior: 'smooth' })
@@ -287,21 +264,8 @@ export default {
     const mobileMenuOpen = ref(false)
     const productFlyoutOpen = ref(false)
     const productsRef = ref(null)
-    const featureFlyoutOpen = ref(false)
-    const featuresRef = ref(null)
-
-    const THEME_STORAGE_KEY = 'greenlink_theme'
-    const isDark = ref(false)
-    const syncIsDark = () => {
-      isDark.value = document.documentElement.classList.contains('dark')
-    }
-    syncIsDark()
-    const toggleTheme = () => {
-      const nextIsDark = !document.documentElement.classList.contains('dark')
-      document.documentElement.classList.toggle('dark', nextIsDark)
-      localStorage.setItem(THEME_STORAGE_KEY, nextIsDark ? 'dark' : 'light')
-      syncIsDark()
-    }
+    const solutionFlyoutOpen = ref(false)
+    const solutionRef = ref(null)
 
     const LOCALE_STORAGE_KEY = 'greenlink_locale'
     const localeMenuOpen = ref(false)
@@ -315,10 +279,10 @@ export default {
       { id: 4, icon: Bell, titleKey: 'products.items.voice.title', descKey: 'products.items.voice.desc' },
     ]
 
-    const featureItems = [
-      { id: 1, icon: Smartphone, titleKey: 'features.items.reliable.title', descKey: 'features.items.reliable.desc' },
-      { id: 2, icon: FileText, titleKey: 'features.items.secure.title', descKey: 'features.items.secure.desc' },
-      { id: 3, icon: Megaphone, titleKey: 'features.items.support.title', descKey: 'features.items.support.desc' },
+    const solutionItems = [
+      { id: 1, icon: Smartphone, titleKey: 'solution.items.messaging.title', descKey: 'solution.items.messaging.desc' },
+      { id: 2, icon: Phone, titleKey: 'solution.items.voice.title', descKey: 'solution.items.voice.desc' },
+      { id: 3, icon: Bell, titleKey: 'solution.items.security.title', descKey: 'solution.items.security.desc' },
     ]
 
     const localeOptions = computed(() => [
@@ -353,11 +317,9 @@ export default {
       productFlyoutOpen,
       productsRef,
       productItems,
-      featureFlyoutOpen,
-      featuresRef,
-      featureItems,
-      isDark,
-      toggleTheme,
+      solutionFlyoutOpen,
+      solutionRef,
+      solutionItems,
       localeMenuOpen,
       localeMenuRef,
       localeButtonRef,
@@ -368,3 +330,36 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.header-pop {
+  opacity: 0;
+  animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: 0s;
+}
+
+.brand-gradient-text {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #86efac 0%,
+    #fef08a 50%,
+    #86efac 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+</style>

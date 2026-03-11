@@ -1,17 +1,25 @@
 <template>
   <div class="min-h-screen bg-white">
-    <AboutSection />
-    <!-- 后续可在此添加更多内容 -->
+    <ConnectSection />
+    <MissionSection />
+    <ValuesSection />
+    <LeadershipSection />
   </div>
 </template>
 
 <script>
-import AboutSection from '../components/AboutSection.vue'
+import ConnectSection from '../components/ConnectSection.vue'
+import MissionSection from '../components/MissionSection.vue'
+import ValuesSection from '../components/ValuesSection.vue'
+import LeadershipSection from '../components/LeadershipSection.vue'
 
 export default {
   name: 'AboutPage',
   components: {
-    AboutSection,
+    ConnectSection,
+    MissionSection,
+    ValuesSection,
+    LeadershipSection,
   },
 }
 </script>

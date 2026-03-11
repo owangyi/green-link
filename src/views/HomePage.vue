@@ -1,30 +1,30 @@
 <template>
   <div>
-    <Banner />
     <HeroSection />
     <PartnersSection />
     <ProductsSection />
-    <FeaturesSection />
-    <CtaSection />
+    <SolutionSection />
+    <TestimonialsSection />
+    
   </div>
 </template>
 
 <script>
-import Banner from '../components/Banner.vue'
 import HeroSection from '../components/HeroSection.vue'
 import CtaSection from '../components/CtaSection.vue'
-import FeaturesSection from '../components/FeaturesSection.vue'
+import SolutionSection from '../components/SolutionSection.vue'
+import TestimonialsSection from '../components/TestimonialsSection.vue'
 import ProductsSection from '../components/ProductsSection.vue'
 import PartnersSection from '../components/PartnersSection.vue'
 
 export default {
   name: 'HomePage',
   components: {
-    Banner,
     HeroSection,
     CtaSection,
     ProductsSection,
-    FeaturesSection,
+    SolutionSection,
+    TestimonialsSection,
     PartnersSection,
   },
 }

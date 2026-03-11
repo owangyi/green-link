@@ -12,7 +12,7 @@
             :href="loginUrl"
             target="_blank"
             rel="noopener"
-            class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold bg-primary text-white hover:bg-primary-dark hover:text-white transition-colors"
+            class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold bg-primary text-black hover:bg-primary-dark hover:text-black transition-colors"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" /></svg>
             {{ $t('footer.ctaButton') }}
@@ -45,8 +45,11 @@
         <div>
           <h4 class="font-semibold text-emerald-900 mb-4">{{ $t('footer.resources') }}</h4>
           <ul class="space-y-3 text-sm">
+           
             <li><a :href="apiDocsUrl" target="_blank" rel="noopener" class="text-emerald-700 hover:text-primary transition-colors">{{ $t('nav.apiDocs') }}</a></li>
             <li><a :href="loginUrl" target="_blank" rel="noopener" class="text-emerald-700 hover:text-primary transition-colors">{{ $t('nav.login') }}</a></li>
+             <li><RouterLink to="/help" class="text-emerald-700 hover:text-primary transition-colors">{{ $t('nav.help') }}</RouterLink></li>
+            <li><RouterLink to="/about" class="text-emerald-700 hover:text-primary transition-colors">{{ $t('nav.about') }}</RouterLink></li>
           </ul>
         </div>
 
